@@ -8,7 +8,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/YOUR_USERNAME/test-argocd.git
+    repoURL: https://github.com/arnon-opsta/test-argocd.git
     targetRevision: HEAD
     path: apps/guestbook
   destination:
