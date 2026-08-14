@@ -6,7 +6,7 @@ metadata:
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
-  project: default
+  project: proj-guestbook
   source:
     repoURL: https://github.com/arnon-opsta/test-argocd.git
     targetRevision: HEAD

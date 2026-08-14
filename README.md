@@ -13,3 +13,10 @@ kubectl port-forward svc/argocd-server -n argocd 8080:443
 ```
 argocd admin initial-password -n argocd
 ```
+
+## Access audit log
+
+```
+kubectl logs -n argocd deployment/argocd-server --since=24h | \
+  grep -o '{.*}' | jq 'select(.msg | contains("delete"))'
+```

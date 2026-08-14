@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-cm
+  namespace: argocd
+data:
+  accounts.developer: login
+  accounts.developer.enabled: "true"
+
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-rbac-cm
+  namespace: argocd
+data:
+  policy.csv: |
+    p, role:proj-guestbook-admin, applications, *, proj-guestbook/*, allow
+    p, role:proj-guestbook-admin, projects, get, proj-guestbook, allow
+    p, role:proj-guestbook-dev, applications, *, proj-guestbook/*, allow
+    g, admin, role:proj-guestbook-admin
+    g, developer, role:proj-guestbook-dev
